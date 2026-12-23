@@ -104,13 +104,18 @@
     },
     'abogados-alta': {
       title: 'Publicar tu despacho en Abogados | Ruta Legal',
-      description: 'Solicita aparecer en el directorio de abogados de Ruta Legal. Publicación gratuita si atiendes con aportación voluntaria; 20 €/mes (240 €/año) si cobras por tus servicios.',
+      description: 'Solicita aparecer en el directorio de abogados de Ruta Legal. Alta gratuita por el momento. Publica tu ficha profesional en el directorio de abogados de extranjería de Ruta Legal.',
       keywords: 'publicar abogado, directorio abogados, extranjería, publicar despacho'
     },
     'abogados-gracias': {
       title: 'Solicitud enviada | Ruta Legal',
       description: 'Hemos recibido tu solicitud para aparecer en el directorio de abogados de Ruta Legal.',
       keywords: 'solicitud enviada, abogados, Ruta Legal'
+    },
+    'abogados-consentimiento': {
+      title: 'Consentimiento para publicar tu ficha de abogado | Ruta Legal',
+      description: 'Documento de consentimiento y declaración para el alta gratuita de abogados en el directorio de Ruta Legal.',
+      keywords: 'consentimiento abogados, directorio abogados, protección de datos, Ruta Legal'
     },
     'feedback-gracias': {
       title: 'Gracias por ayudarnos | Ruta Legal',

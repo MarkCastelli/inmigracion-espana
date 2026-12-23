@@ -37,7 +37,7 @@
     lawyerSort: 'az'
   };
 
-  var VIEWS = ['inicio', 'antes', 'formulario', 'diagnostico', 'plan', 'vias', 'tramites', 'online', 'preguntas', 'derechos', 'directorio', 'abogados', 'abogados-alta', 'abogados-gracias', 'feedback-gracias', 'consulta', 'docs', 'formularios', 'donar', 'ayuda', 'legal'];
+  var VIEWS = ['inicio', 'antes', 'formulario', 'diagnostico', 'plan', 'vias', 'tramites', 'online', 'preguntas', 'derechos', 'directorio', 'abogados', 'abogados-alta', 'abogados-gracias', 'abogados-consentimiento', 'feedback-gracias', 'consulta', 'docs', 'formularios', 'donar', 'ayuda', 'legal'];
   var REGION_LABEL = { latam: 'América Latina', ue: 'Unión Europea', eea: 'Espacio Económico Europeo', eu: 'Europa (otros)', africa: 'África', asia: 'Asia', otro: 'Otros países' };
 
   /* Perfil de ejemplo para probar la app sin escribir nada. */
@@ -306,6 +306,7 @@
       else if (ui.view === 'abogados') renderAbogados();
       else if (ui.view === 'abogados-alta') renderAbogadosAlta();
       else if (ui.view === 'abogados-gracias') renderAbogadosGracias();
+      else if (ui.view === 'abogados-consentimiento') renderAbogadosConsentimiento();
       else if (ui.view === 'feedback-gracias') renderFeedbackGracias();
       else if (ui.view === 'consulta') renderConsulta();
       else if (ui.view === 'docs') renderDocs();
@@ -1294,6 +1295,7 @@
       F.children.splice(Number(btn.getAttribute('data-index')), 1); saveForm(); renderFormulario(); return;
     }
     if (action === 'reload') { location.reload(); return; }
+    if (action === 'print-consent') { window.print(); return; }
     if (action === 'print') { openPrintChoice(); return; }
     if (action === 'next') {
       if (F.step >= 11) { F.step = 0; F.completed = false; saveForm(); renderFormulario(); return; }
@@ -3779,7 +3781,7 @@
           var isDemo = !!a.demo;
           var wa = a.whatsapp && !isDemo ? 'https://wa.me/' + String(a.whatsapp).replace(/[^0-9]/g, '') : '';
           var booking = a.citas ? '<a class="btn btn--accent btn--sm" href="' + esc(RL.dom.safeUrl(a.citas)) + '" target="_blank" rel="noopener">' + icons.ext(14) + (isDemo ? ' Pedir cita (demo)' : ' Pedir cita') + '</a>' : '';
-          return '<div class="family-child lawyer-card" data-lawyer-card style="margin-top:14px"><div class="flex" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>' + esc(a.estudio || a.nombre || 'Despacho') + (a.pagoVoluntario ? ' <span class="badge badge--free">Pago Voluntario</span>' : '') + '</h3>' + (isDemo ? '<span class="badge badge--warn">DEMO · ficticio</span>' : '<span class="badge badge--warn">No verificado</span>') + '</div>' +
+          return '<div class="family-child lawyer-card" data-lawyer-card style="margin-top:14px"><div class="flex" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>' + esc(a.estudio || a.nombre || 'Despacho') + '</h3>' + (isDemo ? '<span class="badge badge--warn">DEMO · ficticio</span>' : '<span class="badge badge--warn">No verificado</span>') + '</div>' +
             (a.nombre ? '<p><strong>' + esc(a.nombre) + '</strong></p>' : '') +
             (a.matricula || a.colegio ? '<p class="muted" style="font-size:.83rem">' + (a.matricula ? 'Colegiado/a: ' + esc(a.matricula) : '') + (a.colegio ? ' · ' + esc(a.colegio) : '') + '</p>' : '') +
             '<p class="muted">' + esc(a.domicilio || '') + (a.ciudad ? ' · ' + esc(a.ciudad) : '') + (a.provincia ? ' · ' + esc(a.provincia) : '') + '</p>' +
@@ -3827,18 +3829,16 @@
 
   function renderAbogadosAlta() {
     var host = $('#view-abogados-alta');
-    var paypal = 'https://www.paypal.com/donate/?hosted_button_id=YPZZZU5ZD4G9Y';
     var html = '<div class="plan-head"><div><p class="eyebrow">Publicar en Abogados</p><h1>Quiero aparecer</h1>' +
-      '<p class="plan-head__sub">Si tu trabajo ayuda de verdad a personas inmigrantes, este espacio puede ser gratuito. Si cobras por tus servicios, tiene un coste anual.</p></div>' +
+      '<p class="plan-head__sub">El alta en el directorio es <strong>gratuita por el momento</strong>. No hay pago por publicar ni por actualizar la ficha.</p></div>' +
       '<div class="plan-head__actions"><a class="btn btn--soft btn--sm" href="#/abogados">' + icons.user(15) + ' Volver al directorio</a></div></div>';
-    html += '<div class="price-grid">' +
-      '<div class="price-card"><span class="badge badge--ok">Opción solidaria</span><h2>Gratis</h2><p>Si ayudas a inmigrantes <strong>sin cobrar un solo centavo</strong> y solo aceptas una aportación voluntaria de quien quiere y puede, publicaré tu información <strong>totalmente gratis</strong>.</p><p>En tu ficha se indicará: <strong>“Pago por servicios: VOLUNTARIO”</strong>.</p></div>' +
-      '<div class="price-card"><span class="badge badge--warn">Despacho que cobra</span><h2>20 €/mes</h2><p>Si lucras con tus servicios, el coste es <strong>20 € al mes</strong>: <strong>240 € al año</strong>, pagados por adelantado.</p><p>Completa el formulario y te enviaré el enlace de pago. No pagues nada ahora.</p></div></div>';
-    html += '<div class="callout callout--info"><div><strong>Primero reviso la solicitud</strong><p>No publico automáticamente. Compruebo que los datos estén completos y que la modalidad declarada sea coherente. La publicación no implica que Ruta Legal recomiende al despacho ni que haya verificado su colegiación.</p></div></div>';
-    html += '<div class="callout callout--warn" style="border-width:2px">' + icons.alert(18) + '<div><strong>Reserva de admisión</strong><p>Nos reservamos el derecho de colocar un aviso en nuestro sitio si consideramos que la solicitud o la información publicada no cumple los estándares requeridos, sin dar ninguna explicación del caso.</p></div></div>';
+    html += '<div class="callout callout--info"><div><strong>Alta gratuita</strong><p>Publicar tu ficha no tiene coste. Este directorio es un tablón de contacto: no cobramos al abogado por el alta, no gestionamos sus servicios y no garantizamos clientes ni resultados.</p></div></div>';
+    html += '<div class="callout callout--info"><div><strong>Primero reviso la solicitud</strong><p>No publico automáticamente. Compruebo que los datos estén completos y sean coherentes. La publicación no implica que Ruta Legal recomiende al despacho ni que haya verificado su colegiación.</p></div></div>';
+    html += '<div class="callout callout--warn" style="border-width:2px">' + icons.alert(18) + '<div><strong>Reserva de admisión y conservación</strong><p>Nos reservamos el derecho de colocar un aviso en nuestro sitio si consideramos que la solicitud o la información publicada no cumple los estándares requeridos, sin dar ninguna explicación del caso. También nos reservamos el derecho de mantener publicada la ficha mientras el profesional no solicite su retirada o supresión y los datos sigan siendo válidos. Esta reserva no limita los derechos que reconoce el RGPD.</p></div></div>';
+    html += '<div class="callout callout--info"><div><strong>Documento de consentimiento</strong><p>Antes de enviar la solicitud, lee el <a href="#/abogados-consentimiento" data-nav="abogados-consentimiento"><strong>documento de consentimiento para publicar una ficha</strong></a>. Puedes imprimirlo y firmarlo; al marcarlo en el formulario aceptas su contenido y la política de privacidad.</p></div></div>';
     html += '<div class="callout callout--warn" style="border-width:2px">' + icons.alert(18) + '<div><strong>Compromiso de datos actualizados</strong>' +
       '<p>Al enviar este formulario te comprometes a mantener actualizados los datos que aparecerán publicados: nombre, estudio, contacto, dirección, horario y página de citas.</p>' +
-      '<p><strong>Una actualización al año es gratuita.</strong> Cualquier modificación adicional tiene un coste de <strong>10 € por solicitud</strong>. Los cambios de varios campos hechos en la misma solicitud cuentan como una sola: por ejemplo, cambiar el email y el teléfono el mismo día son <strong>10 € en total</strong>. Si cambias el email en enero y el teléfono en junio, son dos solicitudes: <strong>20 €</strong>.</p></div></div>';
+      '<p>Las actualizaciones son <strong>gratuitas por el momento</strong>. Escríbenos cuando necesites corregir o retirar la ficha.</p></div></div>';
     html += '<div class="block mt-3"><div class="block__head">' + icons.doc(18) + '<h2>Formulario de solicitud</h2></div><div class="block__body">' +
       '<form id="lawyerApplyForm" class="lawyer-form" autocomplete="off">' +
       '<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
@@ -3858,13 +3858,9 @@
       '<label class="field"><span class="field__label">Horario de atención al público</span><input class="input" name="horario" placeholder="Ej. L-V 9:00-14:00"></label>' +
       '<label class="field"><span class="field__label">Especialidad en extranjería</span><input class="input" name="especialidad" placeholder="Ej. arraigos, asilo, nacionalidad"></label>' +
       '</div>' +
-      '<fieldset class="field"><legend class="field__label">Modalidad de publicación *</legend><div class="option-list">' +
-      '<label class="option"><input type="radio" name="modalidad" value="solidaria" required><span class="option__box"></span><span class="option__body"><span class="option__label">Ayudo sin cobrar; acepto aportación voluntaria (publicación gratis)</span></span></label>' +
-      '<label class="option"><input type="radio" name="modalidad" value="cobra"><span class="option__box"></span><span class="option__body"><span class="option__label">Cobro por mis servicios: acepto pagar el importe anual de 240 € (20 €/mes) para que mi información sea publicada aquí.</span></span></label>' +
-      '</div></fieldset>' +
       '<label class="field"><span class="field__label">Idiomas de atención</span><input class="input" name="idiomas" placeholder="Ej. español, francés, árabe, inglés"></label>' +
       '<label class="field field--full"><span class="field__label">Observaciones</span><textarea class="textarea" name="mensaje" rows="4"></textarea></label>' +
-      '<label class="option option--check field--full" style="margin-top:10px"><input type="checkbox" name="consentimiento" required><span class="option__box"></span><span class="option__body"><span class="option__label">Declaro que soy abogado/a colegiado/a, que los datos son ciertos y que me comprometo a mantenerlos actualizados. Acepto que solo hay una actualización gratuita al año y que las adicionales cuestan 10 € por solicitud. Acepto la <a href="#/legal">política de privacidad</a> y no incluyo datos de clientes.</span></span></label>' +
+      '<label class="option option--check field--full" style="margin-top:10px"><input type="checkbox" name="consentimiento" required><span class="option__box"></span><span class="option__body"><span class="option__label">Declaro que soy abogado/a colegiado/a, que los datos son ciertos y que tengo derecho a publicarlos. He leído y acepto el <a href="#/abogados-consentimiento" data-nav="abogados-consentimiento">documento de consentimiento para publicar mi ficha</a> y la <a href="#/legal">política de privacidad</a>. El alta es gratuita por el momento y acepto que Ruta Legal mantenga publicada la ficha mientras no solicite su retirada o supresión, sin perjuicio de mis derechos RGPD. No incluyo datos de clientes.</span></span></label>' +
       '<div class="field--full lawyer-submit"><div class="flex" style="gap:10px;flex-wrap:wrap"><button class="btn btn--primary" type="submit">Enviar solicitud</button><button class="btn btn--ghost btn--sm" type="button" id="lawyerDraftClear">Borrar borrador</button></div><p id="lawyerDraftNote" class="muted" role="status" style="margin:10px 0 0" hidden></p><p id="lawyerFormStatus" class="muted" role="status" style="margin:10px 0 0"></p></div>' +
       '</form></div></div>';
     html += '<div class="callout callout--info mt-3"><div><strong>Cómo se envía</strong><p>El formulario se envía por correo al responsable mediante un servicio de formularios. La dirección de destino no se muestra en la página. No incluyas datos de clientes, documentos, NIE ni información de salud.</p></div></div>';
@@ -3934,7 +3930,8 @@
         var el = form.querySelector('[name="' + k + '"]');
         payload[k] = el ? el.value.trim() : '';
       });
-      payload.modalidad = (form.querySelector('[name="modalidad"]:checked') || {}).value || '';
+      payload.consentimiento_aceptado = 'Sí: documento de consentimiento v1 (aceptado en el formulario)';
+      payload.documento_version = '2026-12-23';
       payload._subject = 'Quiero aparecer en abogados';
       payload._template = 'table';
       payload._captcha = 'false';
@@ -3957,12 +3954,34 @@
     });
   }
 
+  function renderAbogadosConsentimiento() {
+    var host = $('#view-abogados-consentimiento');
+    host.innerHTML = '<div class="plan-head"><div><p class="eyebrow">Alta de abogados · Gratuita</p><h1>Documento de consentimiento</h1>' +
+      '<p class="plan-head__sub">Para publicar una ficha de abogado/a en Ruta Legal. Versión 1.0 · 23 de diciembre de 2026.</p></div>' +
+      '<div class="plan-head__actions"><button class="btn btn--primary btn--sm" type="button" data-action="print-consent">' + icons.print(15) + ' Imprimir o guardar PDF</button><a class="btn btn--soft btn--sm" href="#/abogados-alta">Volver al formulario</a></div></div>' +
+      '<div class="callout callout--info">' + icons.shield(18) + '<div><strong>Alta gratuita</strong><p>La publicación de una ficha no tiene coste por el momento. Ruta Legal no cobra al abogado por el alta ni por las actualizaciones. Este documento no sustituye una revisión jurídica profesional.</p></div></div>' +
+      '<div class="block legal-text consent-doc"><div class="block__body">' +
+      '<p><strong>Partes.</strong> El profesional que envía la solicitud («el Profesional») y Ruta Legal, proyecto informativo cuyo titular es MarkCastelli («Ruta Legal»). El canal de contacto para privacidad y ejercicio de derechos es el indicado en la <a href="#/legal">política de privacidad</a>.</p>' +
+      '<h2>1. Objeto y gratuidad</h2><p>El Profesional solicita la publicación de una ficha con sus datos profesionales en el directorio de abogados de Ruta Legal. El alta es gratuita por el momento. Ruta Legal no cobra por publicar, mantener o actualizar la ficha y no ha recibido ningún pago del Profesional por este concepto.</p>' +
+      '<h2>2. Datos que se publican</h2><p>Nombre y apellidos, nombre del estudio, número de matrícula, colegio profesional, email, teléfono, WhatsApp si lo indica, web, página de citas, domicilio profesional, localidad, provincia, horario, especialidad, idiomas, observaciones y cualquier dato profesional que el Profesional incluya voluntariamente. La ficha será accesible al público. No se solicitan datos de clientes, documentación de clientes, NIE, información de salud ni categorías especiales de datos.</p>' +
+      '<h2>3. Consentimiento y base jurídica</h2><p>El Profesional consiente libre, informado y específicamente el tratamiento y la publicación de sus datos para gestionar y mostrar su ficha en el directorio (art. 6.1.a del RGPD). El consentimiento se presta marcando la casilla del formulario o firmando este documento. No se utiliza para perfilado publicitario ni para vender datos. Puede retirarlo en cualquier momento sin que ello afecte a la licitud del tratamiento anterior.</p>' +
+      '<h2>4. Conservación y retirada</h2><p>La ficha se conserva mientras el Profesional no solicite su retirada o supresión, los datos sigan siendo válidos y se cumplan los estándares de publicación. Ruta Legal se reserva el derecho de mantener publicada la ficha en esas condiciones. El Profesional puede retirar su consentimiento, oponerse o solicitar la supresión en cualquier momento; en ese caso Ruta Legal dejará de mostrar la ficha y la eliminará del directorio público y de sus copias de trabajo en el plazo máximo de 30 días, salvo obligación legal de conservar algún dato.</p>' +
+      '<h2>5. Derechos</h2><p>El Profesional puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar su consentimiento, mediante el canal de contacto de la política de privacidad. También puede reclamar ante la Agencia Española de Protección de Datos (www.aepd.es). El alta no supone renuncia a estos derechos.</p>' +
+      '<h2>6. Declaraciones del Profesional</h2><ul><li>Es abogado/a colegiado/a y los datos de colegiación son ciertos.</li><li>Tiene derecho a publicar los datos y no vulnera derechos de terceros, secretos profesionales ni normas deontológicas.</li><li>No incluirá datos de clientes, documentación, NIE ni información de salud.</li><li>Mantendrá los datos actualizados y comunicará cualquier cambio o retirada.</li></ul>' +
+      '<h2>7. Responsabilidad</h2><p>Ruta Legal es un tablón de contacto y no es parte de la relación profesional, no presta los servicios anunciados, no garantiza clientes ni resultados y no responde de los actos, honorarios o incumplimientos del Profesional. El Profesional responderá de la veracidad, licitud y actualización de los datos que publique y, en la medida permitida por la ley, de los daños derivados de datos falsos, ilícitos o de terceros. Nada en este documento excluye la responsabilidad que no pueda limitarse legalmente, ni los derechos y obligaciones en materia de protección de datos. Ruta Legal no verifica la colegiación ni recomienda al Profesional por aparecer en el directorio.</p>' +
+      '<h2>8. Firma</h2><p>El envío del formulario con la casilla marcada equivale a la aceptación firmada de esta versión. Para firmar en papel, completa y conserva una copia.</p>' +
+      '<div class="consent-signature"><p>Nombre y apellidos: ____________________________________</p><p>DNI/NIE: __________________ Fecha: ____ / ____ / ______</p><p>Firma: ______________________________</p></div>' +
+      '<p class="muted" style="font-size:.8rem">Versión 1.0 · 23/12/2026. Este documento es informativo y debe revisarlo un profesional del derecho antes de usarse como contrato definitivo.</p>' +
+      '</div></div>' +
+      '<div class="flex mt-3"><a class="btn btn--primary" href="#/abogados-alta">Volver al formulario</a><a class="btn btn--soft" href="#/legal">Política de privacidad</a></div>';
+  }
+
   function renderAbogadosGracias() {
     var host = $('#view-abogados-gracias');
     host.innerHTML = '<div class="thanks-card"><div class="thanks-icon" aria-hidden="true">' + icons.check(28) + '</div>' +
       '<p class="eyebrow">Solicitud recibida</p><h1>Gracias por querer formar parte</h1>' +
       '<p>Su formulario fue enviado correctamente. En breve nos pondremos en contacto con usted en el correo electrónico indicado para revisar la solicitud.</p>' +
-      '<p class="muted">No se ha realizado ningún pago. Si corresponde una publicación de pago, recibirá el enlace después de la revisión.</p>' +
+      '<p class="muted">El alta es gratuita. No se le cobrará ningún importe por publicar la ficha. Revisaremos la solicitud antes de publicarla.</p>' +
       '<div class="flex" style="justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn btn--primary" href="#/abogados">Volver a Abogados</a><a class="btn btn--soft" href="#/inicio">Ir al inicio</a></div></div>';
   }
 
@@ -3982,12 +4001,12 @@
 
       <h2>3. Qué datos se tratan</h2>
       <p>Los datos que introduces voluntariamente pueden incluir: nombre y apellidos, edad o fecha de nacimiento, nacionalidad, teléfono, email, ubicación, fechas de entrada y residencia, situación administrativa, documentos que declaras tener, familia, trabajo, ingresos, vivienda, estudios, objetivos y, si decides aportarlos, datos de discapacidad, dependencia, salud o asilo.</p>
-      <p>No se solicitan números completos de NIE, pasaporte, tarjeta bancaria ni contraseñas. Si los escribes en un campo libre, quedan bajo tu responsabilidad. No subas copias de documentos a esta web: no existe un servicio de subida.</p>
+      <p>No se solicitan números completos de NIE, tarjeta bancaria ni contraseñas. El formulario del caso sí incluye el <strong>número de pasaporte del país de origen</strong>, necesario para identificar a cada integrante en el informe; ese dato no se envía por defecto al prompt de IA y se muestra solo en el informe que tú decidas descargar. No subas copias de documentos a esta web: no existe un servicio de subida.</p>
 
       <h2>4. Finalidad y base jurídica</h2>
       <ul>
-        <li><strong>Finalidad:</strong> permitirte completar el formulario, guardar el progreso en tu navegador y generar el informe y el PDF que tú decidas descargar.</li>
-        <li><strong>Base jurídica:</strong> tu consentimiento al introducir los datos (art. 6.1.a RGPD). Para datos de salud, discapacidad, dependencia u origen étnico, tu consentimiento explícito (art. 9.2.a RGPD).</li>
+        <li><strong>Finalidad:</strong> permitirte completar el formulario, guardar el progreso en tu navegador y generar el informe y el PDF que tú decidas descargar. También gestionar y publicar las fichas de abogados que soliciten aparecer en el directorio.</li>
+        <li><strong>Base jurídica:</strong> tu consentimiento al introducir los datos (art. 6.1.a RGPD); para la ficha de abogado, el consentimiento del profesional a publicar sus datos profesionales. Para datos de salud, discapacidad, dependencia u origen étnico, tu consentimiento explícito (art. 9.2.a RGPD).</li>
         <li><strong>No hay decisiones automatizadas</strong> que produzcan efectos jurídicos sobre ti. El informe ordena hechos; no decide una vía ni concede derechos.</li>
         <li><strong>No hay perfilado publicitario</strong>, venta de datos ni cesión a terceros con fines comerciales.</li>
       </ul>
@@ -3996,13 +4015,14 @@
       <p>Los datos de salud, discapacidad, dependencia, asilo o violencia son categorías especiales. Solo debes incluirlos si quieres que aparezcan en el informe. Puedes dejar esos campos vacíos o eliminar la sección antes de generar el PDF. La base es tu consentimiento explícito; puedes retirarlo borrando los datos.</p>
 
       <h2>6. Conservación</h2>
-      <p>Los datos se guardan en el <strong>almacenamiento local (localStorage)</strong> de este navegador y dispositivo. No se envían a un servidor de Ruta Legal. Permanecen hasta que pulses “Borrar todo”, borres los datos del navegador o desinstales el navegador. Las copias JSON y los PDF que descargues quedan en tu dispositivo y fuera del control de la web.</p>
+      <p>Los datos del formulario se guardan en el <strong>almacenamiento local (localStorage)</strong> de este navegador y dispositivo. No se envían a un servidor de Ruta Legal. Permanecen hasta que pulses “Borrar todo”, borres los datos del navegador o desinstales el navegador. Las copias JSON y los PDF que descargues quedan en tu dispositivo y fuera del control de la web.</p>
+      <p>Los datos de una ficha de abogado que se solicita publicar se conservan mientras la ficha siga publicada y el profesional no solicite su retirada o supresión. Ruta Legal se reserva el derecho de mantener la ficha publicada mientras siga siendo válida y cumpla los estándares. El profesional puede retirar su consentimiento en cualquier momento; en ese caso la ficha se retirará y eliminará del directorio público y de copias de trabajo en un plazo máximo de 30 días, salvo obligación legal de conservar algún dato.</p>
 
       <h2>7. Destinatarios, hosting y transferencias</h2>
       <p>Ruta Legal no comparte los datos del formulario con terceros. El sitio se aloja en <strong>GitHub Pages</strong> (GitHub, Inc./Microsoft), que puede registrar datos técnicos como la dirección IP, la fecha y el navegador en sus registros de servidor. GitHub puede tratar esos datos fuera del Espacio Económico Europeo al amparo de sus garantías contractuales; consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">política de privacidad de GitHub</a>.</p>
       <p><strong>Analítica de visitas:</strong> para saber si la web se visita usamos <strong>GoatCounter</strong>, una analítica agregada sin cookies ni perfilado publicitario. Registra la página visitada, el referidor y datos técnicos agregados (navegador, país, dispositivo); no recibe el contenido del formulario. Puedes consultar su <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">política de privacidad</a>.</p>
       <p>Cuando pulsas un enlace externo (BOE, ministerios, ONG, YouTube, DeepSeek, etc.), pasas al servicio de ese tercero y se aplican sus propias políticas. La app no controla esos sitios.</p>
-      <p><strong>Formulario de alta de abogados:</strong> si eres abogado/a y envías la solicitud, los datos del formulario se transmiten a <strong>FormSubmit</strong> y se reenvían por correo al responsable para revisar la publicación y, si corresponde, enviarte el enlace de pago. La base jurídica es tu consentimiento y la finalidad es gestionar tu solicitud. No incluyas datos de clientes, documentos, NIE ni información de salud. Puedes solicitar la supresión escribiendo al canal de contacto.</p>
+      <p><strong>Formulario de alta de abogados:</strong> si eres abogado/a y envías la solicitud, los datos del formulario se transmiten a <strong>FormSubmit</strong> y se reenvían por correo al responsable para revisar y publicar tu ficha. El alta es <strong>gratuita por el momento</strong>: no se te cobra por publicar ni se te pedirá un enlace de pago por el alta. La base jurídica es tu consentimiento (art. 6.1.a RGPD) y el documento de <a href="#/abogados-consentimiento" data-nav="abogados-consentimiento">consentimiento para abogados</a>. La ficha será pública. No incluyas datos de clientes, documentos, NIE ni información de salud. Puedes retirar tu consentimiento o solicitar la supresión por el canal de contacto; se retirará en un máximo de 30 días.</p>
       <p><strong>Formulario de feedback:</strong> el asunto, el contenido y la página desde la que envías la incidencia se transmiten a FormSubmit y se reenvían por correo al responsable para corregir errores o enlaces caídos. No incluyas datos personales, de salud ni documentación; este canal no es para consultas legales.</p>
 
       <h2>8. Cookies, analítica y almacenamiento local</h2>
@@ -4012,7 +4032,7 @@
       <p>La información se queda en tu dispositivo. La seguridad física y el acceso al navegador dependen de ti: usa un dispositivo de confianza, bloquea la pantalla y evita guardar el informe en ordenadores compartidos. Ninguna medida es infalible; si el dispositivo se pierde o se comparte, tus datos pueden quedar accesibles.</p>
 
       <h2>10. Tus derechos</h2>
-      <p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición, y retirar tu consentimiento, escribiendo al canal de contacto indicado. Como los datos están en tu navegador, la forma más directa de ejercer la supresión es usar “Borrar todo” y borrar las copias que hayas descargado.</p>
+      <p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición, y retirar tu consentimiento, escribiendo al canal de contacto indicado. Como los datos del formulario están en tu navegador, la forma más directa de ejercer la supresión es usar “Borrar todo” y borrar las copias que hayas descargado. Los abogados pueden retirar su consentimiento y solicitar la retirada de su ficha en cualquier momento; el documento de consentimiento no supone una renuncia a estos derechos.</p>
       <p>También puedes reclamar ante la <strong>Agencia Española de Protección de Datos</strong>: <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>. Si resides en otro Estado de la UE, puedes acudir a tu autoridad nacional de protección de datos.</p>
 
       <h2>11. Menores de edad</h2>
@@ -4054,7 +4074,7 @@
       '<p class="eyebrow">Solo incidencias del sitio</p><h2 id="feedbackTitle">Ayúdanos a mejorar</h2>' +
       '<p>Si ves un error, una información equivocada, un enlace caído o algo que no funciona, escríbenos con este formulario.</p>' +
       '<div class="callout callout--warn">' + icons.alert(18) + '<div><strong>No es un canal de consultas legales</strong><p>No responderemos dudas sobre el uso de la página, no daremos consejos ni asesoramiento jurídico por este medio. Solo se utiliza para problemas o mal funcionamiento del sitio. Cualquier otro correo será eliminado sin más.</p></div></div>' +
-      '<p class="muted" style="font-size:.8rem">El destinatario está oculto por seguridad. Al pulsar «Abrir correo» se abrirá tu aplicación de correo con la dirección ya puesta.</p>' +
+      '<p class="muted" style="font-size:.8rem">El destinatario está oculto por seguridad. Al pulsar «Enviar mensaje» se envía directamente desde esta página; no se abre tu gestor de correo.</p>' +
       '<div class="field"><label class="field__label" for="feedbackSubject">Asunto</label><input class="input" id="feedbackSubject" value="Problema o error en Ruta Legal"></div>' +
       '<div class="field"><label class="field__label" for="feedbackBody">Contenido</label><textarea class="textarea" id="feedbackBody" rows="7">Hola:\n\nHe encontrado un problema en Ruta Legal.\n\nPágina: ' + esc(location.href) + '\n\nDescripción del error o enlace caído:\n</textarea></div>' +
       '<p class="muted" style="font-size:.78rem">Revisa el texto antes de enviarlo y no incluyas datos personales, de salud, NIE ni documentación. El mensaje se envía desde esta página; no se abre tu gestor de correo.</p>' +
@@ -4339,7 +4359,7 @@
     if (action === 'generate-form') { generateForm(btn); return; }
     if (action === 'listen-view') {
       if (!RL.speech || !RL.speech.supported) { toast('Tu navegador no permite lectura en voz alta.'); return; }
-      var titles = { inicio: 'Inicio', antes: 'Mi experiencia', formulario: 'Formulario', diagnostico: 'Diagnóstico', plan: 'Tu plan', vias: 'Vías', tramites: 'Trámites', online: 'Online', preguntas: 'Preguntas', derechos: 'Derechos y ayudas', directorio: 'Dónde ir', abogados: 'Abogados', 'abogados-alta': 'Publicar en Abogados', 'abogados-gracias': 'Solicitud enviada', 'feedback-gracias': 'Gracias por ayudarnos', consulta: 'Consulta IA', docs: 'Documentos', formularios: 'Descargas', donar: 'Donar', ayuda: 'Ayuda', legal: 'Aviso legal y privacidad' };
+      var titles = { inicio: 'Inicio', antes: 'Mi experiencia', formulario: 'Formulario', diagnostico: 'Diagnóstico', plan: 'Tu plan', vias: 'Vías', tramites: 'Trámites', online: 'Online', preguntas: 'Preguntas', derechos: 'Derechos y ayudas', directorio: 'Dónde ir', abogados: 'Abogados', 'abogados-alta': 'Publicar en Abogados', 'abogados-gracias': 'Solicitud enviada', 'abogados-consentimiento': 'Consentimiento para abogados', 'feedback-gracias': 'Gracias por ayudarnos', consulta: 'Consulta IA', docs: 'Documentos', formularios: 'Descargas', donar: 'Donar', ayuda: 'Ayuda', legal: 'Aviso legal y privacidad' };
       if (ui.view === 'plan' && RL.hasSavedProfile()) {
         RL.speech.speak(RL.speech.buildPlanScript(RL.buildPlan(RL.profile())), 'Tu plan');
       } else {

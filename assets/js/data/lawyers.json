@@ -17,8 +17,7 @@
     "horario": "L-V 9:00-14:00",
     "especialidad": "Arraigos y reagrupación",
     "idiomas": "Español, francés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": true
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-norte",
@@ -38,8 +37,7 @@
     "horario": "L-J 9:00-18:00; V 9:00-14:00",
     "especialidad": "Asilo y protección internacional",
     "idiomas": "Español, euskera, inglés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": false
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-mediterraneo",
@@ -59,8 +57,7 @@
     "horario": "L-V 10:00-14:00",
     "especialidad": "Nacionalidad y residencia",
     "idiomas": "Español, inglés, árabe",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": true
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-sur",
@@ -80,8 +77,7 @@
     "horario": "L-V 9:30-13:30 y 16:00-19:00",
     "especialidad": "Visados y trabajo",
     "idiomas": "Español, inglés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": false
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-bcn",
@@ -101,8 +97,7 @@
     "horario": "L-V 9:00-17:00",
     "especialidad": "Estudios y modificación a trabajo",
     "idiomas": "Español, catalán, francés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": false
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-malaga",
@@ -122,8 +117,7 @@
     "horario": "L-V 10:00-14:00",
     "especialidad": "Familiar de español y UE",
     "idiomas": "Español, inglés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": false
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-atlantico",
@@ -143,8 +137,7 @@
     "horario": "L-V 8:30-15:00",
     "especialidad": "Arraigo social y humanitario",
     "idiomas": "Español, inglés, francés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": true
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-zaragoza",
@@ -164,8 +157,7 @@
     "horario": "L-V 9:00-13:00",
     "especialidad": "Renovaciones y larga duración",
     "idiomas": "Español",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": false
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-alicante",
@@ -185,8 +177,7 @@
     "horario": "L-V 9:00-14:00 y 17:00-20:00",
     "especialidad": "Nacionalidad y reagrupación",
     "idiomas": "Español, inglés",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": false
+    "mensaje": "Registro de prueba para demostrar los filtros."
   },
   {
     "id": "demo-granada",
@@ -206,7 +197,6 @@
     "horario": "L-V 10:00-14:00",
     "especialidad": "Asilo y familia",
     "idiomas": "Español, árabe",
-    "mensaje": "Registro de prueba para demostrar los filtros.",
-    "pagoVoluntario": true
+    "mensaje": "Registro de prueba para demostrar los filtros."
   }
 ]

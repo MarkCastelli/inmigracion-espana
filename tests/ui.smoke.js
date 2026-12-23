@@ -1182,22 +1182,22 @@ t('la página de abogados avisa de que no están verificados', () => {
   assert.ok(html.includes('DEMO-001'));
   assert.ok(html.includes('Colegio de Prueba'));
   assert.ok(html.includes('Pedir cita (demo)'));
-  assert.ok(html.includes('Pago Voluntario'));
+  assert.ok(!html.includes('Pago Voluntario'), 'no debe mostrarse el distintivo de pago');
   assert.ok(html.includes('id="lawyerSearch"'));
   assert.ok(html.includes('id="lawyerCity"'));
   assert.ok(html.includes('id="lawyerSort"'));
   nav(app, 'inicio');
 });
 
-t('el alta de abogados muestra tarifas y formulario sin publicar el correo', () => {
+t('el alta de abogados es gratuita y muestra el consentimiento', () => {
   nav(app, 'abogados-alta');
   const html = app.document.querySelector('#view-abogados-alta').innerHTML;
-  assert.ok(html.includes('Opción solidaria'));
-  assert.ok(html.includes('20 €/mes'));
-  assert.ok(html.includes('240 € al año'));
-  assert.ok(html.includes('Compromiso de datos actualizados'));
-  assert.ok(html.includes('10 € por solicitud'));
-  assert.ok(html.includes('20 €'));
+  assert.ok(html.includes('Alta gratuita'));
+  assert.ok(html.includes('Documento de consentimiento'));
+  assert.ok(!html.includes('20 €/mes'));
+  assert.ok(!html.includes('240 €'));
+  assert.ok(!html.includes('10 € por solicitud'));
+  assert.ok(!html.includes('modalidad'));
   assert.ok(html.includes('Número de matrícula'));
   assert.ok(html.includes('Horario de atención'));
   assert.ok(!html.includes('programandonosolos'), 'el correo no debe ser visible');
@@ -1210,7 +1210,20 @@ t('la página de gracias confirma el envío con un mensaje formal', () => {
   assert.ok(html.includes('Gracias por querer formar parte'));
   assert.ok(html.includes('Su formulario fue enviado correctamente'));
   assert.ok(html.includes('En breve nos pondremos en contacto'));
-  assert.ok(html.includes('No se ha realizado ningún pago'));
+  assert.ok(html.includes('El alta es gratuita'));
+  nav(app, 'inicio');
+});
+
+
+t('el documento de consentimiento de abogados es accesible y gratuito', () => {
+  nav(app, 'abogados-consentimiento');
+  const html = app.document.querySelector('#view-abogados-consentimiento').innerHTML;
+  assert.ok(html.includes('Documento de consentimiento'));
+  assert.ok(html.includes('Alta gratuita'));
+  assert.ok(html.includes('30 días'));
+  assert.ok(html.includes('Agencia Española de Protección de Datos'));
+  assert.ok(html.includes('no supone renuncia'));
+  assert.ok(html.includes('data-action="print-consent"'));
   nav(app, 'inicio');
 });
 

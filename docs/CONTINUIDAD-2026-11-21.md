@@ -6,7 +6,7 @@ Nota para retomar el **22/11/2026**. El proyecto está en `E:\DeepSeekH\Inmigran
 
 - App estática vanilla JS, sin backend, con `localStorage`.
 - Build actual: `dist/ruta-legal.html` (~709 KB).
-- **226 pruebas pasando**.
+- **227 pruebas pasando**.
 - **0 enlaces mal** en la última auditoría; 2 bloqueados por el organismo (403) y 4 no verificables por TLS/timeout.
 - Contenido: **35 preguntas**, **32 trámites**, **28 ayudas**, **19 portales online**, **20 formularios/tasas**.
 
@@ -205,3 +205,5 @@ Abrir: `dist\ruta-legal.html` o `start.bat`.
 Repositorio inicializado en `E:\DeepSeekH\Inmigrantes App\ruta-legal` en este cierre. El commit incluye app, datos, pruebas, documentación y build.
 
 132. **Blindaje de vistas**: formularios antiguos se normalizan al cargar; si una vista falla, muestra un aviso con recarga en vez de quedar en blanco. Añadida prueba de ficha incompleta en Docs y Plan.
+
+133. **Alta de abogados gratuita**: eliminadas tarifas, modalidad de pago, «Pago Voluntario», campos y textos de cobro (€20/mes, €240/año, €10/solicitud). Nuevo documento `#/abogados-consentimiento` con consentimiento RGPD, retirada/supresión en 30 días, declaraciones y firma imprimible; la política de privacidad y el agradecimiento se actualizaron.

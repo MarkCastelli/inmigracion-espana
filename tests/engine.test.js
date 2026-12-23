@@ -319,7 +319,7 @@ test('una tarjeta roja acredita la solicitud de asilo y bloquea el arraigo', () 
   const p = base({
     nationality: 'VE', docsBase: ['pasaporte', 'nie'],
     docsTramites: ['tarjeta_roja'], asylumStage: 'admitido',
-    tarjetaRojaExpiry: '2026-12-20', goals: ['regularizar']
+    tarjetaRojaExpiry: '2027-01-20', goals: ['regularizar']
   });
   const plan = RL.buildPlan(p);
   assert.strictEqual(plan.d.irregular, false);
@@ -351,7 +351,7 @@ test('una hoja blanca de más de 6 meses abre la autorización de trabajo', () =
 test('una cita de asilo es urgente y no legaliza por sí sola', () => {
   const p = base({
     nationality: 'VE', docsTramites: ['cita_asilo'], asylumStage: 'cita',
-    asylumCitaDate: '2026-12-02', goals: ['regularizar']
+    asylumCitaDate: '2027-01-15', goals: ['regularizar']
   });
   const plan = RL.buildPlan(p);
   assert.strictEqual(plan.d.asylumSoon, true);

@@ -952,13 +952,8 @@ html[dir="rtl"] .field__tipbox { left: auto; right: 0; }
 
 
 /* ── Alta de abogados ───────────────────────────────────────── */
-.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
-.price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
-.price-card h2 { margin: 8px 0; color: var(--brand); font-size: 1.8rem; }
-.price-card p { color: var(--ink-2); line-height: 1.6; }
 .lawyer-form .form-grid { align-items: start; }
 .lawyer-form .field--full { grid-column: 1 / -1; }
-@media (max-width: 760px) { .price-grid { grid-template-columns: 1fr; } }
 
 
 /* ── Filtros del directorio de abogados ─────────────────────── */
@@ -979,7 +974,6 @@ html[dir="rtl"] .field__tipbox { left: auto; right: 0; }
 
 
 /* Etiqueta de pago voluntario */
-.badge--free { background: #e8f7ef; color: #1d7a4c; border: 1px solid #9fd6b5; font-weight: 800; }
 
 
 /* Aviso de mejoras en Ayuda */
@@ -1062,7 +1056,6 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 }
 @media (max-width: 760px) {
   .form-grid { grid-template-columns: 1fr; }
-  .price-grid { grid-template-columns: 1fr; }
   .plan-head__actions { width: 100%; }
   .plan-head__actions .btn { flex: 1 1 auto; justify-content: center; }
   .topbar__actions { flex-wrap: wrap; justify-content: flex-end; }
@@ -1079,7 +1072,7 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
   .wizard__nav .btn { flex: 1 1 140px; justify-content: center; }
   .modal { padding: 8px; }
   .modal__panel { padding: 18px 14px; border-radius: 12px; }
-  .donate-card, .donate-aside, .price-card { padding: 18px 15px; }
+  .donate-card, .donate-aside { padding: 18px 15px; }
   .donate-hero h1 { font-size: 2rem; }
   .report-page { padding: 16px 12px; }
   .report-page__foot { font-size: .68rem; }
