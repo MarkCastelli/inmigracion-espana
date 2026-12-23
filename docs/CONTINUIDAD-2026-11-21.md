@@ -207,3 +207,5 @@ Repositorio inicializado en `E:\DeepSeekH\Inmigrantes App\ruta-legal` en este ci
 132. **Blindaje de vistas**: formularios antiguos se normalizan al cargar; si una vista falla, muestra un aviso con recarga en vez de quedar en blanco. Añadida prueba de ficha incompleta en Docs y Plan.
 
 133. **Alta de abogados gratuita**: eliminadas tarifas, modalidad de pago, «Pago Voluntario», campos y textos de cobro (€20/mes, €240/año, €10/solicitud). Nuevo documento `#/abogados-consentimiento` con consentimiento RGPD, retirada/supresión en 30 días, declaraciones y firma imprimible; la política de privacidad y el agradecimiento se actualizaron.
+
+134. **Online corregido**: los títulos `Sede electrónica` y `Registro electrónico` se definían como función para usar la comunidad, pero se imprimían como texto. Ahora se resuelven con el contexto regional en la tarjeta y en el buscador.

@@ -428,6 +428,9 @@ t('la sección online muestra DEHú, Mercurio y DGT', () => {
   assert.ok(html.includes('DGT'));
   assert.ok(html.includes('Modelos EX para descargar'));
   assert.ok(html.includes('sede.comunidad.madrid'));
+  assert.ok(html.includes('Sede electrónica ·'), 'el título de la sede debe resolverse');
+  assert.ok(html.includes('Registro electrónico ·'), 'el título del registro debe resolverse');
+  assert.ok(!html.includes('function (c)'), 'no debe mostrarse código de función');
   RL.state.profile = saved;
   nav(app, 'inicio');
 });

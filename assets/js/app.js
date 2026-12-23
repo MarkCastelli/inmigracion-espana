@@ -2602,7 +2602,8 @@
       if (ui.onlineFilter !== 'todas' && it.cat !== ui.onlineFilter) return false;
       if (!q) return true;
       var where = typeof it.where === 'function' ? it.where(ctx) : it.where;
-      return (it.title + ' ' + (it.what || []).join(' ') + ' ' + it.requires + ' ' + where).toLowerCase().indexOf(q) !== -1;
+      var searchTitle = typeof it.title === 'function' ? it.title(ctx) : it.title;
+      return (searchTitle + ' ' + (it.what || []).join(' ') + ' ' + it.requires + ' ' + where).toLowerCase().indexOf(q) !== -1;
     });
 
     var html = '<div class="plan-head"><div><p class="eyebrow">Online</p><h1>Trámites online, notificaciones y sedes</h1>' +
@@ -2653,12 +2654,13 @@
 
   function onlineCard(it, ctx) {
     var where = typeof it.where === 'function' ? it.where(ctx) : it.where;
+    var title = typeof it.title === 'function' ? it.title(ctx) : it.title;
     var url = RL.online.resolveUrl(it, ctx.region);
     var mode = it.mode === 'total'
       ? ['100 % online', 'badge--ok']
       : (it.mode === 'partial' ? ['Online + presencial', 'badge--warn'] : ['Consultar', 'badge--neutral']);
     return '<article class="card proc-card">' +
-      '<div class="dir-card__head"><span class="dir-card__icon">' + icons.globe(20) + '</span><div><h3>' + esc(it.title) + '</h3><span class="badge ' + mode[1] + '">' + mode[0] + '</span></div></div>' +
+      '<div class="dir-card__head"><span class="dir-card__icon">' + icons.globe(20) + '</span><div><h3>' + esc(title) + '</h3><span class="badge ' + mode[1] + '">' + mode[0] + '</span></div></div>' +
       '<ul class="dir-card__what">' + (it.what || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p class="proc-meta">' + icons.user(13) + ' ' + esc(it.requires) + '</p>' +
       '<p class="proc-meta">' + icons.pin(13) + ' ' + esc(where) + '</p>' +
